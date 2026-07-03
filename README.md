@@ -4,7 +4,7 @@ MCP server that logs time to **Azure DevOps work items** through the **TimeLog A
 
 You type natural language — the assistant calls `log_time` for you. No manual `USER_ID` / `USER_NAME` / `USER_EMAIL` setup; your **Azure DevOps PAT** resolves identity automatically.
 
-**Full documentation:** [docs/WIKI.md](./docs/WIKI.md) · [GitHub Wiki](https://github.com/mhdd24/timelog-mcp/wiki)
+**Full documentation:** [docs/WIKI.md](./docs/WIKI.md) · [GitHub Wiki](https://github.com/Mhdd-24/Timelog-MCP/wiki)
 
 ---
 
@@ -55,8 +55,8 @@ Downloads and runs the latest published version on each invocation.
 ### Option C — clone and build (contributors)
 
 ```bash
-git clone https://github.com/mhdd24/timelog-mcp.git
-cd timelog-mcp
+git clone https://github.com/Mhdd-24/Timelog-MCP.git
+cd Timelog-MCP
 npm install
 npm run build
 node dist/index.js

@@ -28,15 +28,15 @@
     "timelog",
     "cursor"
   ],
-  "author": "mhdd24",
+  "author": "Mhdd-24",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mhdd24/timelog-mcp.git"
+    "url": "git+https://github.com/Mhdd-24/Timelog-MCP.git"
   },
   "bugs": {
-    "url": "https://github.com/mhdd24/timelog-mcp/issues"
+    "url": "https://github.com/Mhdd-24/Timelog-MCP/issues"
   },
-  "homepage": "https://github.com/mhdd24/timelog-mcp#readme",
+  "homepage": "https://github.com/Mhdd-24/Timelog-MCP#readme",
   "license": "ISC",
   "engines": {
     "node": ">=18"
