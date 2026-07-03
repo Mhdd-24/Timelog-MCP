@@ -1,6 +1,6 @@
 {
-  "name": "@mhdd24/timelog-mcp",
-  "version": "1.3.0",
+  "name": "@mhdd_24/timelog-mcp",
+  "version": "1.3.1",
   "description": "MCP server for logging time to Azure DevOps work items via the TimeLog API",
   "type": "module",
   "main": "./dist/index.js",

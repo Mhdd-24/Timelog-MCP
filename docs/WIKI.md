@@ -1,6 +1,6 @@
 # TimeLog MCP — Project Wiki
 
-Complete guide for **@mhdd24/timelog-mcp**: what it does, how it works, setup from scratch, daily usage, and maintainer workflow after npm publish.
+Complete guide for **@mhdd_24/timelog-mcp**: what it does, how it works, setup from scratch, daily usage, and maintainer workflow after npm publish.
 
 ---
 
@@ -193,13 +193,13 @@ Set this as `PROJECT_ID` so you do not pass `projectId` on every log call.
 **Published package (end users):**
 
 ```bash
-npm install -g @mhdd24/timelog-mcp
+npm install -g @mhdd_24/timelog-mcp
 ```
 
 Or use without global install:
 
 ```bash
-npx @mhdd24/timelog-mcp
+npx @mhdd_24/timelog-mcp
 ```
 
 **From source (developers):**
@@ -270,7 +270,7 @@ Confirm HTTP 201 and a `logsCreated` UUID in the response.
 
 | Step | What happens |
 |------|----------------|
-| Download | Package `@mhdd24/timelog-mcp` fetched from npm registry |
+| Download | Package `@mhdd_24/timelog-mcp` fetched from npm registry |
 | Contents | `dist/` (compiled JS), `README.md`, `package.json` |
 | Bin | `timelog-mcp` → `dist/index.js` (shebang `#!/usr/bin/env node`) |
 | Dependencies | `@modelcontextprotocol/sdk`, `zod`, `dotenv` installed |
@@ -282,7 +282,7 @@ The published package **includes pre-built `dist/`** — end users do not run `t
 When Cursor (or another client) launches the server:
 
 ```
-command: npx -y @mhdd24/timelog-mcp
+command: npx -y @mhdd_24/timelog-mcp
    or: timelog-mcp
    or: node /path/to/dist/index.js
 ```
@@ -605,7 +605,7 @@ File: `~/.cursor/mcp.json` (Windows: `C:\Users\<you>\.cursor\mcp.json`)
   "mcpServers": {
     "timelog": {
       "command": "npx",
-      "args": ["-y", "@mhdd24/timelog-mcp"],
+      "args": ["-y", "@mhdd_24/timelog-mcp"],
       "env": {
         "AZURE_DEVOPS_ORG": "YourOrg",
         "AZURE_DEVOPS_PAT": "<pat>",
@@ -629,7 +629,7 @@ File: `~/.cursor/mcp.json` (Windows: `C:\Users\<you>\.cursor\mcp.json`)
     "timelog": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@mhdd24/timelog-mcp"],
+      "args": ["-y", "@mhdd_24/timelog-mcp"],
       "env": { ... }
     }
   }
@@ -644,7 +644,7 @@ claude mcp add timelog \
   --env AZURE_DEVOPS_ORG=YourOrg \
   --env TIMELOG_FUNCTIONS_KEY=<key> \
   --env PROJECT_ID=<guid> \
-  -- npx -y @mhdd24/timelog-mcp
+  -- npx -y @mhdd_24/timelog-mcp
 ```
 
 ---
@@ -692,7 +692,7 @@ Put types in `src/interfaces/` — keep services and tools importing from there.
 
 ## 17. Publishing and post-release
 
-You have published **@mhdd24/timelog-mcp** to npm. Follow this workflow for each release.
+You have published **@mhdd_24/timelog-mcp** to npm. Follow this workflow for each release.
 
 ### Pre-publish checklist
 
@@ -727,7 +727,7 @@ npm publish --access public
 1. **Tag the release** in git (optional): `git tag v1.3.0 && git push origin v1.3.0`
 2. **Announce** version + breaking changes to your team.
 3. **Users on `npx`:** get latest on next MCP restart (no action if using `npx -y`).
-4. **Users on global install:** `npm update -g @mhdd24/timelog-mcp`
+4. **Users on global install:** `npm update -g @mhdd_24/timelog-mcp`
 5. **Users on pinned path:** pull repo, `npm run build`, restart MCP.
 
 ### Versioning guidance
@@ -751,7 +751,7 @@ When releasing breaking changes, document in README:
 ## Quick reference card
 
 ```
-Install:     npm install -g @mhdd24/timelog-mcp
+Install:     npm install -g @mhdd_24/timelog-mcp
 Configure:   AZURE_DEVOPS_PAT + TIMELOG_FUNCTIONS_KEY in MCP env
 Verify:      whoami
 Types:       list_time_types
@@ -761,4 +761,4 @@ Docs:        README.md (quick) | docs/WIKI.md (full)
 
 ---
 
-*Last updated for v1.3.0 — architecture with `TL` config, interfaces, connectionData identity, and TimeLog API type resolution.*
+*Last updated for v1.3.1 — published under @mhdd_24 scope on npm; architecture with `TL` config, interfaces, connectionData identity, and TimeLog API type resolution.*

@@ -1,4 +1,4 @@
-# @mhdd24/timelog-mcp
+# @mhdd_24/timelog-mcp
 
 MCP server that logs time to **Azure DevOps work items** through the **TimeLog API**. Use it from [Cursor](https://cursor.com), Claude Desktop, VS Code Copilot, or any MCP-compatible client.
 
@@ -39,7 +39,7 @@ You (chat) → MCP client → timelog-mcp → Azure DevOps connectionData (PAT)
 ### Option A — npm (recommended after publish)
 
 ```bash
-npm install -g @mhdd24/timelog-mcp
+npm install -g @mhdd_24/timelog-mcp
 ```
 
 This installs the `timelog-mcp` CLI and compiles `dist/` via the package `prepack` script.
@@ -47,7 +47,7 @@ This installs the `timelog-mcp` CLI and compiles `dist/` via the package `prepac
 ### Option B — npx (no global install)
 
 ```bash
-npx @mhdd24/timelog-mcp
+npx @mhdd_24/timelog-mcp
 ```
 
 Downloads and runs the latest published version on each invocation.
@@ -75,7 +75,7 @@ Edit **Cursor Settings → MCP** or `~/.cursor/mcp.json`:
   "mcpServers": {
     "timelog": {
       "command": "npx",
-      "args": ["-y", "@mhdd24/timelog-mcp"],
+      "args": ["-y", "@mhdd_24/timelog-mcp"],
       "env": {
         "AZURE_DEVOPS_ORG": "YourOrg",
         "AZURE_DEVOPS_PAT": "<your-azure-devops-pat>",
@@ -111,7 +111,7 @@ Restart Cursor (or toggle the MCP server off/on) after saving.
   "mcpServers": {
     "timelog": {
       "command": "npx",
-      "args": ["-y", "@mhdd24/timelog-mcp"],
+      "args": ["-y", "@mhdd_24/timelog-mcp"],
       "env": {
         "AZURE_DEVOPS_ORG": "YourOrg",
         "AZURE_DEVOPS_PAT": "<your-pat>",
@@ -203,7 +203,7 @@ Examples: `Development`, `Documentation`, `Sprint Planning Calls`, `Bug Fixing`,
 
 ## What happens after `npm install`?
 
-1. Package files land in `node_modules/@mhdd24/timelog-mcp/` (or global prefix if `-g`).
+1. Package files land in `node_modules/@mhdd_24/timelog-mcp/` (or global prefix if `-g`).
 2. `prepack` / publish includes compiled **`dist/`** — no local build needed for end users.
 3. The **`timelog-mcp`** bin points to `dist/index.js`.
 4. Your MCP client runs that entry over **stdio** (stdin/stdout = MCP protocol; logs go to stderr).
@@ -218,7 +218,7 @@ Examples: `Development`, `Documentation`, `Sprint Planning Calls`, `Bug Fixing`,
 2. **Build and test:** `npm run build` then test with local `mcp.json`.
 3. **Publish:** `npm publish --access public` (logged in as package owner).
 4. **Users update** by restarting MCP — `npx` picks up the new version automatically.
-5. **Global install users:** `npm update -g @mhdd24/timelog-mcp`.
+5. **Global install users:** `npm update -g @mhdd_24/timelog-mcp`.
 
 See [WIKI — Publishing](./docs/WIKI.md#17-publishing-and-post-release) for the full checklist.
 
