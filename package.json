@@ -1,0 +1,54 @@
+{
+  "name": "@mhdd24/timelog-mcp",
+  "version": "1.3.0",
+  "description": "MCP server for logging time to Azure DevOps work items via the TimeLog API",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "timelog-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs/WIKI.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "prepack": "npm run build",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "azure-devops",
+    "timelog",
+    "cursor"
+  ],
+  "author": "mhdd24",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mhdd24/timelog-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mhdd24/timelog-mcp/issues"
+  },
+  "homepage": "https://github.com/mhdd24/timelog-mcp#readme",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^17.4.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}
