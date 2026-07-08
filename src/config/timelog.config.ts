@@ -1,7 +1,7 @@
 export const TL = {
   SERVER: {
     NAME: '@mhdd_24/timelog-mcp',
-    VERSION: '1.3.1',
+    VERSION: '1.3.2',
     STARTUP_MESSAGE: 'TimeLog MCP Server Started',
     FATAL_PREFIX: 'Fatal error:',
   },

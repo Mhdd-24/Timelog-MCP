@@ -12,18 +12,28 @@ function timeTypesUrl(instanceId: string): string { return `${apiBase(instanceId
 
 export async function fetchTimeTypes(instanceId: string): Promise<TimeType[]> {
   requireFunctionsKey();
-  const response = await fetch(timeTypesUrl(instanceId), {
-    headers: {
-      [TL.HEADERS.ACCEPT]: TL.HEADERS.JSON,
-      [TL.HEADERS.FUNCTIONS_KEY]: env.TIMELOG_FUNCTIONS_KEY,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(timeTypesUrl(instanceId), {
+      headers: {
+        [TL.HEADERS.ACCEPT]: TL.HEADERS.JSON,
+        [TL.HEADERS.FUNCTIONS_KEY]: env.TIMELOG_FUNCTIONS_KEY,
+      },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Network error';
+    throw new Error(`${TL.MESSAGES.NETWORK_TIMETYPE} ${message}`);
+  }
   if (!response.ok) {
     const body = await response.text().catch(() => '');
-    throw new Error(`${TL.MESSAGES.TIMETYPE_FAILED} ${response.status} ${response.statusText}\n${body.slice(0, TL.LIMITS.ERROR_BODY_SLICE)}`);
+    throw new Error(
+      `${TL.MESSAGES.TIMETYPE_FAILED} ${response.status} ${response.statusText}\n${body.slice(0, TL.LIMITS.ERROR_BODY_SLICE)}`,
+    );
   }
   const data: unknown = await response.json();
-  if (!Array.isArray(data)) { throw new Error(TL.MESSAGES.TIMETYPE_NOT_ARRAY); }
+  if (!Array.isArray(data)) {
+    throw new Error(TL.MESSAGES.TIMETYPE_NOT_ARRAY);
+  }
   return data as TimeType[];
 }
 

@@ -5,6 +5,7 @@ import { TL } from '../config/timelog.config.js';
 import { getConnectionData } from '../services/connectionDataService.js';
 import { fetchTimeTypes, listEnabledTypeDescriptions } from '../services/timelogApiService.js';
 import { requirePat } from '../utils/pat.js';
+import { toolError, toolText } from '../utils/toolResponse.js';
 
 export function registerListTimeTypesTool(server: McpServer): void {
   const cfg = TL.TOOLS.LIST_TIME_TYPES;
@@ -17,21 +18,13 @@ export function registerListTimeTypesTool(server: McpServer): void {
         const user = await getConnectionData(requirePat(pat));
         const types = await fetchTimeTypes(user.instanceId);
         const enabled = listEnabledTypeDescriptions(types);
-        return {
-          content: [{
-            type: 'text',
-            text: `${enabled.length} ${cfg.COUNT_PREFIX}\n` + enabled.map((description) => `${cfg.BULLET_PREFIX}${description}`).join('\n'),
-          }],
-        };
+        return toolText(
+          `${enabled.length} ${cfg.COUNT_PREFIX}\n` +
+            enabled.map((description) => `${cfg.BULLET_PREFIX}${description}`).join('\n'),
+        );
       } catch (error) {
-        return {
-          isError: true,
-          content: [{
-            type: 'text',
-            text: `${TL.MESSAGES.GENERIC_ERROR_PREFIX} ${error instanceof Error ? error.message : cfg.FAILURE}`,
-          }],
-        };
+        return toolError(error, cfg.FAILURE);
       }
-    }
+    },
   );
 }

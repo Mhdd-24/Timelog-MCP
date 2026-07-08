@@ -220,6 +220,8 @@ Examples: `Development`, `Documentation`, `Sprint Planning Calls`, `Bug Fixing`,
 4. **Users update** by restarting MCP — `npx` picks up the new version automatically.
 5. **Global install users:** `npm update -g @mhdd_24/timelog-mcp`.
 
+Current package version: **1.3.2**.
+
 See [WIKI — Publishing](./docs/WIKI.md#17-publishing-and-post-release) for the full checklist.
 
 ---

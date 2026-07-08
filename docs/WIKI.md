@@ -717,10 +717,11 @@ npm publish --access public
 | Artifact | Description |
 |----------|-------------|
 | `dist/` | Compiled ESM JavaScript |
-| `README.md` | Quick start (included in package `files`) |
+| `README.md` | Quick start |
+| `docs/WIKI.md` | Full documentation (included in the published tarball) |
 | `timelog-mcp` bin | Global CLI entry point |
 
-`docs/WIKI.md` is **not** in the npm `files` array by default — it lives in the repo for deep documentation.
+Source (`src/`), `tsconfig.json`, and local `.env` files are excluded from the npm package via `.npmignore`.
 
 ### After publish — your next steps
 
@@ -761,4 +762,4 @@ Docs:        README.md (quick) | docs/WIKI.md (full)
 
 ---
 
-*Last updated for v1.3.1 — published under @mhdd_24 scope on npm; architecture with `TL` config, interfaces, connectionData identity, and TimeLog API type resolution.*
+*Last updated for v1.3.2 — published under @mhdd_24 scope on npm; architecture with `TL` config, interfaces, connectionData identity, and TimeLog API type resolution.*
